@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine o miedo 👀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cinema-atmosphere" aria-hidden="true"></div>
+
+  <main class="card">
+    <section id="welcome" class="screen active">
+      <div class="emoji">🍿🎬</div>
+      <p class="eyebrow">UNA NOCHE DE CINE · PARA CÉSAR</p>
+      <h1>Cine o miedo…</h1>
+      <p class="eyebrow">MISIÓN: DOOMSDAY</p>
+      <p class="lead">Paula tiene una invitación para ti.</p>
+
+      <div class="details">
+        <div>📅 <strong>Sábado 26 de diciembre</strong></div>
+        <div>🕕 <strong>5:40 p. m.</strong></div>
+        <div>📍 <strong>Centro Comercial De La Cuesta</strong></div>
+      </div>
+
+      <p class="tease">Pero hay un pequeño detalle…<br><strong>tú decides qué hacemos 😏</strong></p>
+      <button class="primary" onclick="showScreen('choices')">VER INVITACIÓN 💌</button>
+    </section>
+
+    <section id="choices" class="screen">
+      <p class="eyebrow">LA DECISIÓN ES TUYA 😏</p>
+      <h2>¿Qué plan escoges?</h2>
+      <p class="small">Solo hay dos respuestas… y espero que elijas la primera 👀🍿</p>
+
+      <div class="choices">
+        <button class="choice" onclick="choose('cine')">
+          <span class="choice-icon">🎬</span>
+          <span>
+            <strong>¡SÍ, ACEPTO IR A CINE!</strong>
+            <small>Una película, crispetas y un plan contigo 🍿❤️</small>
+          </span>
+        </button>
+
+        <button class="choice" onclick="choose('planes')">
+          <span class="choice-icon">📅</span>
+          <span>
+            <strong>YA TENGO PLANES</strong>
+            <small>Esta vez no puedo 😊</small>
+          </span>
+        </button>
+      </div>
+
+      <p class="meeting">Nos vemos — o no 👀 — el sábado a las 5:40 p. m.<br>📍 Centro Comercial De La Cuesta</p>
+    </section>
+
+    <section id="result" class="screen">
+      <div id="resultEmoji" class="emoji"></div>
+      <p class="eyebrow">DECISIÓN REGISTRADA 😏</p>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText" class="lead"></p>
+
+      <div class="details compact">
+        <div>📅 Sábado 26 de diciembre</div>
+        <div>🕕 5:40 p. m.</div>
+        <div>📍 Centro Comercial De La Cuesta</div>
+      </div>
+
+      <button class="whatsapp" onclick="sendWhatsApp()">CONFIRMAR POR WHATSAPP 💚</button>
+      <button class="secondary" onclick="showScreen('choices')">CAMBIAR MI ELECCIÓN</button>
+    </section>
+  </main>
+
+<script>
+  // Si quieres que el botón abra directamente el chat de César,
+  // reemplaza el número de abajo por su número con indicativo de país.
+  // Ejemplo Colombia: 573001234567
+  const WHATSAPP_NUMBER = "573012104762";
+
+  let selected = "";
+
+  const data = {
+    cine: {
+      emoji: "🍿❤️",
+      title: "¡SÍÍÍ, NOS VAMOS A CINE! 😍",
+      text: "¡Qué emoción! Entonces queda confirmado nuestro plan de cine: Doomsday, crispetas y buena compañía. ¡Te espero! 🍿🎬"
+    },
+    planes: {
+      emoji: "📅😊",
+      title: "¡Está bien, será para otra ocasión!",
+      text: "Gracias por responderme, César. Espero que te vaya súper con tus planes. ¡Queda pendiente esa salida a cine! 😊"
+    }
+  };
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  function choose(option) {
+    selected = option;
+    const item = data[option];
+    document.getElementById("resultEmoji").textContent = item.emoji;
+    document.getElementById("resultTitle").textContent = item.title;
+    document.getElementById("resultText").textContent = item.text;
+    showScreen("result");
+  }
+
+  function sendWhatsApp() {
+    const item = data[selected];
+    const messages = {
+      cine: "¡Paula, sí acepto ir a cine! 🍿🎬 ¡Nos vemos para ver Doomsday! ❤️",
+      planes: "Paula, gracias por la invitación. Esta vez ya tengo planes, pero queda pendiente el cine 😊"
+    };
+    const message = messages[selected] || "Paula, ya vi tu invitación 😏";
+    const number = WHATSAPP_NUMBER.replace(/\D/g, "");
+    const url = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+  }
+</script>
+</body>
+</html>
